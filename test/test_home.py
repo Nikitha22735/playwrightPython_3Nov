@@ -11,5 +11,6 @@ def test_homeUI(page: Page, applicationNavigation):
 def test_validateHomeScreenElements(page: Page, applicationNavigation) -> None:
     homePageObj = Homepage(page)
     homePageObj.validateAmazonLogo()
+    page.wait_for_timeout(5000)
     homePageObj.validateSerachBoxVisibility()
     homePageObj.validateCartIconVisibility()

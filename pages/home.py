@@ -15,7 +15,11 @@ class Homepage:
 
     @allure.step("clickOnGoBtn")
     def clickOnGoBtn(self):
-        self.goBtn.click()
+        self.searchBox.press("Enter")
+
+    @allure.step("clickOnCartIcon")
+    def clickOnCartIcon(self):
+        self.cartIcon.click()
 
     @allure.step("fillTheDataInSearchBox")
     def validateAmazonLogo(self):
@@ -23,7 +27,7 @@ class Homepage:
 
     @allure.step("validateSerachBoxVisibility")
     def validateSerachBoxVisibility(self):
-        expect(self.searchBox).to_be_visible(timeout=20000)
+        expect(self.searchBox).not_to_be_visible(timeout=20000)
 
     @allure.step("validateCartIconVisibility")
     def validateCartIconVisibility(self):
