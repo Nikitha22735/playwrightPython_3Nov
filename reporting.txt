@@ -10,3 +10,9 @@ pip install pytest-html
 Allure
 
 pip install allure-pytest
+
+
+=========Bebug====
+
+1. headed
+2. Set PWDEBUG=1
