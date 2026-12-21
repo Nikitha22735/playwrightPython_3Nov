@@ -1,0 +1,7 @@
+"Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
+"broken","Mon Dec 21 15:18:38 UTC 2026","Mon Dec 21 15:19:08 UTC 2026","30011","test","test_results","","","","test_validateNavigationToTheResultsScreen[chromium]",""
+"broken","Mon Dec 21 15:18:38 UTC 2026","Mon Dec 21 15:19:08 UTC 2026","30010","test","test_results","","","","test_validateTheResultsSideBar[chromium]",""
+"failed","Mon Dec 21 15:18:38 UTC 2026","Mon Dec 21 15:18:48 UTC 2026","10008","test","test_home","","","","test_homeUI[chromium]",""
+"failed","Mon Dec 21 15:18:38 UTC 2026","Mon Dec 21 15:18:58 UTC 2026","20008","test","test_home","","","","test_validateHomeScreenElements[chromium]",""
+"broken","Mon Dec 21 15:18:38 UTC 2026","Mon Dec 21 15:19:08 UTC 2026","30007","test","test_shoppingCart","","","","test_add_iphone_to_cart_and_validate_item[chromium]",""
+"broken","Mon Dec 21 15:18:38 UTC 2026","Mon Dec 21 15:18:38 UTC 2026","0","test","test_auth","","","","test_sign_in[chromium]",""
