@@ -24,3 +24,7 @@ statuscodes
 
 
 500 internalserver error
+
+
+==============
+C:\Users\Nikitha\AppData\Roaming\DBeaverData\workspace6\.metadata\sample-database-sqlite-1\Chinook.db
