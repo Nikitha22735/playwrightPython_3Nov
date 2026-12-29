@@ -1,5 +1,6 @@
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import sync_playwright, expect, Page
 import pytest
+from PIL import Image, ImageChops
 
 # @pytest.mark.adv
 def test_dimensions():
@@ -62,7 +63,7 @@ def test_cookies():
         context.storage_state(path='data\\cookies.json')
 
 
-@pytest.mark.adv
+# @pytest.mark.adv
 def test_loginWithCookies():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=False)
@@ -70,3 +71,40 @@ def test_loginWithCookies():
         page = context.new_page()
         page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index")  
         page.wait_for_timeout(10000)
+
+# @pytest.mark.adv
+def test_screenshots():
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=False)
+        context = browser.new_context(
+            record_video_dir="data\\videos\\",
+        )
+        page = context.new_page()
+        page.goto("https://www.facebook.com/")  
+        page.wait_for_timeout(10000)
+        # page.screenshot(path="data\\screenshots\\ss5.png")
+        # expect("data\\screenshots\\ss5.png").to_have_screenshot("data\\screenshots\\ss6.png")
+        # page.locator('//div[@aria-label="Log in"]').screenshot(path="data\\screenshots\\ss3.png")
+
+
+
+@pytest.mark.adv
+def test_screenshots(page: Page):
+        page.goto("https://www.facebook.com/")  
+        page.wait_for_timeout(10000)
+
+# pip install pillow
+# @pytest.mark.adv
+def test_visualRegression():
+    img1 = "data\\screenshots\\ss4.png"
+    img2 = "data\\screenshots\\ss5.png"
+    pixel1 = Image.open(img1)
+    pixel2 = Image.open(img2)
+    diffImage="diff1.png"
+
+    diff = ImageChops.difference(pixel1,pixel2)
+    diff.save(diffImage)
+    assert diff.getbbox() is None
+
+
+
